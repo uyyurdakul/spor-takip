@@ -3,6 +3,7 @@
 
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { eskiSitedenAktar } from './eski-site';
 import type { Hareket, Kas, Oneri, Program, Seans, SetKaydi, Slot } from '../core/types';
 import { deloadHaftasiMi, haftaNo, ilkKiloBul, setIciDuzeltme, kiloAdimi } from '../core/hesap';
 import { oneriHesapla } from '../core/ilerleme';
@@ -1099,6 +1100,9 @@ function ayarlar() {
       ${satir('baslangicTarihi', 'Program başlangıcı', durum.ayarlar.programBaslangic ?? '', `
         <div class="satir"><input type="date" id="programBaslangic" value="${esc(durum.ayarlar.programBaslangic ?? '')}"><button class="btn-ana" data-eylem="baslangicKaydet">Kaydet</button>${ipucuBtn('ayar_tarih', 'Program başlangıcı')}</div>
         ${ipucuKutu('ayar_tarih', [`Hafta sayısı ve ${PROGRAM.deloadHer} haftada bir dinlenme haftası buradan hesaplanır.`])}`)}
+      ${satir('eskiSite', 'Eski siteden aktar', '', `
+        <div class="satir"><input id="eskiAd" type="text" maxlength="28" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Eski sitedeki kullanıcı adın" aria-label="Eski sitedeki kullanıcı adı"><button class="btn-ana" data-eylem="eskiAktar">Aktar</button>${ipucuBtn('ayar_eski', 'Eski siteden aktar')}</div>
+        ${ipucuKutu('ayar_eski', ['Eski sitede kullandığın kullanıcı adını yaz. Seansların ve plan ayarların bu cihaza kopyalanır; eski sitede bir şey değişmez. Aynı seanslar iki kez eklenmez.'])}`)}
       ${satir('yedek', 'Yedek', yedekOzet(), `
         <div class="satir"><button class="btn-ana" data-eylem="yedekAl">Yedek dosyası indir</button><label class="btn-ikincil dosya-sec">Yedekten yükle<input type="file" id="yedekDosya" accept="application/json,.json" hidden></label>${ipucuBtn('ayar_yedek', 'Yedek')}</div>
         ${ipucuKutu('ayar_yedek', ['Veri yalnız bu cihazın tarayıcısında durur. Tarayıcı verisini ya da uygulamayı silersen kayıtlar gider. Yedek dosyasını Dosyalar, Drive ya da bilgisayara kaydet.'])}`)}
@@ -1233,6 +1237,16 @@ document.addEventListener('click', e => {
   }
   if (d.sil) { setSil(d.sil, Number(d.sira)); return; }
   if (d.eylem === 'yedekAl') { yedekIndir(); return; }
+  if (d.eylem === 'eskiAktar') {
+    const ad = (document.getElementById('eskiAd') as HTMLInputElement).value;
+    bildir('Eski siteden çekiliyor…');
+    eskiSitedenAktar(ad).then(r => {
+      const aktif = durum.kullanici;
+      if (aktif) { aktifAbonelikKapat?.(); baglantiyiBaslat(aktif); }
+      bildir(`${r.seans} seans aktarıldı (${r.ad}). Veriyi kendi adınla görmek için Kullanıcı'dan "${r.ad}" profiline geç.`);
+    }).catch((e: Error) => bildir(e.message || 'Aktarılamadı.'));
+    return;
+  }
   if (d.eylem === 'baslangicKaydet') {
     const v = (document.getElementById('programBaslangic') as HTMLInputElement).value;
     if (!v) { bildir('Tarih seç.'); return; }
