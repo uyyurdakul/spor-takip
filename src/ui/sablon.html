@@ -375,15 +375,45 @@ p { margin: 0; }
 }
 .rir-alan b { font-size: 1rem; font-weight: 600; }
 .rir-alan.acik { border-bottom-color: var(--vurgu); }
+.set { position: relative; }
 .rir-secim {
+  position: absolute;
+  inset: 0 0 0 26px;
+  z-index: 4;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
-  margin: 2px 0 6px 25px;
-  border: 1px solid var(--cizgi);
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--vurgu) 45%, var(--cizgi));
   border-radius: 999px;
-  background: var(--oyuk);
+  background: color-mix(in srgb, var(--oyuk) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .45);
+  transform-origin: 88% 50%;
+  animation: rirAc .26s cubic-bezier(.2, .9, .3, 1.15) both;
+}
+.rir-secim .plan-yog-btn {
+  min-height: 0;
+  padding: 0;
+  animation: rirChip .28s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+.rir-secim .plan-yog-btn:nth-child(1) { animation-delay: .02s; }
+.rir-secim .plan-yog-btn:nth-child(2) { animation-delay: .05s; }
+.rir-secim .plan-yog-btn:nth-child(3) { animation-delay: .08s; }
+.rir-secim .plan-yog-btn:nth-child(4) { animation-delay: .11s; }
+.rir-secim .plan-yog-btn:nth-child(5) { animation-delay: .14s; }
+.rir-secim .plan-yog-btn:nth-child(6) { animation-delay: .17s; }
+@keyframes rirAc {
+  from { opacity: 0; transform: scaleX(.35) scaleY(.7); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rirChip {
+  from { opacity: 0; transform: translateY(6px) scale(.8); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rir-secim, .rir-secim .plan-yog-btn { animation: none; }
 }
 .alan input::placeholder { color: var(--soluk); opacity: .65; font-weight: 400; }
 .alan input:focus { outline: none; }

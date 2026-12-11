@@ -816,7 +816,7 @@ function slotKarti(slot: Slot, deload: boolean, seans?: Seans) {
       <label class="alan"><input id="kg_${anahtar}" inputmode="decimal" value="${esc(kgVal)}" placeholder="${h.yuk === 'vucut' ? '0' : '—'}" data-taslak="${anahtar}" data-alan="kg"><span>${kgBirimi}</span></label>
       <label class="alan"><input id="tk_${anahtar}" inputmode="numeric" value="${esc(t?.tekrar ?? (k ? String(k.tekrar) : ''))}" placeholder="${tekrarPh}" data-taslak="${anahtar}" data-alan="tekrar"><span>tekrar</span></label>
       <button type="button" class="alan rir-alan ${durum.rirAcik === anahtar ? 'acik' : ''}" data-rir-ac="${anahtar}" aria-expanded="${durum.rirAcik === anahtar}" aria-label="Cepte kaç tekrar kaldı"><b>${rirGoster(t?.rir ?? (k?.rir !== undefined ? String(k.rir) : ''))}</b><span>cepte</span></button>
-      <button class="tik" data-kaydet="${slot.id}" data-sira="${sira}" data-hareket="${hId}" aria-label="${k ? 'Kayıtlı set: değiştirmeden dokunursan silinir' : 'Seti kaydet'}" aria-pressed="${k ? 'true' : 'false'}">${IKON.tik}</button></div>${durum.rirAcik === anahtar ? rirSecici(anahtar, t?.rir ?? (k?.rir !== undefined ? String(k.rir) : '')) : ''}`;
+      <button class="tik" data-kaydet="${slot.id}" data-sira="${sira}" data-hareket="${hId}" aria-label="${k ? 'Kayıtlı set: değiştirmeden dokunursan silinir' : 'Seti kaydet'}" aria-pressed="${k ? 'true' : 'false'}">${IKON.tik}</button>${durum.rirAcik === anahtar ? rirSecici(anahtar, t?.rir ?? (k?.rir !== undefined ? String(k.rir) : '')) : ''}</div>`;
   }).join('');
 
   return `<section class="giris-icerik ${bitti ? 'bitti' : ''}">
@@ -1117,6 +1117,7 @@ document.addEventListener('submit', e => {
 
 document.addEventListener('click', e => {
   const hedef = e.target as HTMLElement;
+  if (durum.rirAcik && !hedef.closest('.rir-secim,[data-rir-ac]')) { durum.rirAcik = null; ciz(); }
   const b = hedef.closest('[data-rir-ac],[data-rir-sec],[data-kisi-ac],[data-kisi-sec],[data-giris],[data-giris-kapat],[data-gunbitir],[data-takvim-gun],[data-ay],[data-ayar],[data-plan-gun],[data-plan-yogunluk],[data-plan-kaydet],[data-plan-sifirla],[data-ipucu],[data-acilis],[data-sekme],[data-gun],[data-detay],[data-kapat],[data-sec],[data-kaydet],[data-sil],[data-eylem],[data-bkaydet],[data-bsil],[data-ac],[data-gerial]') as HTMLElement | null;
   if (!b) return;
   const d = b.dataset;
