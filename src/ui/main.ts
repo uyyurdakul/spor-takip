@@ -69,6 +69,8 @@ const durum = {
   dbDurum: 'bekliyor' as 'bekliyor' | 'hazir' | 'cevrimdisi',
   secimler: {} as Record<string, string>,
   taslak: {} as Record<string, { kg: string; tekrar: string; rir?: string }>,
+  /** Cepte (RIR) seçicisi açık olan set satırı (anahtar). */
+  rirAcik: null as string | null,
   detay: null as string | null,
   gelisimHareket: '',
   bildirim: '',
@@ -96,7 +98,7 @@ function programiYenile() {
   PROGRAM = aktifProgram(durum.ayarlar);
   if (PROGRAM.id !== onceki) {
     // Slot kimlikleri değişti: eski slota bağlı açık panel, taslak ve geri alma temizlenir.
-    durum.acikSlot = undefined; durum.giris = null; durum.geriAl = null; durum.taslak = {}; durum.secimler = {};
+    durum.acikSlot = undefined; durum.giris = null; durum.geriAl = null; durum.taslak = {}; durum.secimler = {}; durum.rirAcik = null;
   }
   if (!PROGRAM.gunler.some(g => g.id === durum.gunId)) durum.gunId = varsayilanGun();
 }
@@ -778,6 +780,13 @@ function girisPaneli(slotId: string) {
   </aside>`;
 }
 
+function rirGoster(v: string): string { return v === '' ? '—' : v === '4' ? '4+' : v; }
+
+function rirSecici(anahtar: string, secili: string): string {
+  return `<div class="rir-secim" role="group" aria-label="Cepte kaç tekrar kaldı">${['', '0', '1', '2', '3', '4'].map(n =>
+    `<button type="button" class="plan-yog-btn ${secili === n ? 'aktif' : ''}" data-rir-sec="${anahtar}" data-deger="${n}" aria-pressed="${secili === n}">${rirGoster(n)}</button>`).join('')}</div>`;
+}
+
 function slotKarti(slot: Slot, deload: boolean, seans?: Seans) {
   const hId = durum.secimler[slot.id] ?? seans?.setler.find(s => s.slotId === slot.id)?.hareketId ?? slot.hareketId;
   const h = HAREKET_HARITASI[hId]!;
@@ -806,8 +815,8 @@ function slotKarti(slot: Slot, deload: boolean, seans?: Seans) {
     return `<div class="set ${k ? 'tamam' : ''}"><span class="no">${sira}</span>
       <label class="alan"><input id="kg_${anahtar}" inputmode="decimal" value="${esc(kgVal)}" placeholder="${h.yuk === 'vucut' ? '0' : '—'}" data-taslak="${anahtar}" data-alan="kg"><span>${kgBirimi}</span></label>
       <label class="alan"><input id="tk_${anahtar}" inputmode="numeric" value="${esc(t?.tekrar ?? (k ? String(k.tekrar) : ''))}" placeholder="${tekrarPh}" data-taslak="${anahtar}" data-alan="tekrar"><span>tekrar</span></label>
-      <label class="alan rir-alan" title="Kaç tekrar daha yapabilirdin?"><select id="rir_${anahtar}" data-taslak="${anahtar}" data-alan="rir" aria-label="Cepte kaç tekrar kaldı"><option value="">—</option>${[0, 1, 2, 3, 4].map(n => `<option value="${n}" ${(t?.rir ?? (k?.rir !== undefined ? String(k.rir) : '')) === String(n) ? 'selected' : ''}>${n === 4 ? '4+' : n}</option>`).join('')}</select><span>cepte</span></label>
-      <button class="tik" data-kaydet="${slot.id}" data-sira="${sira}" data-hareket="${hId}" aria-label="${k ? 'Kayıtlı set: değiştirmeden dokunursan silinir' : 'Seti kaydet'}" aria-pressed="${k ? 'true' : 'false'}">${IKON.tik}</button></div>`;
+      <button type="button" class="alan rir-alan ${durum.rirAcik === anahtar ? 'acik' : ''}" data-rir-ac="${anahtar}" aria-expanded="${durum.rirAcik === anahtar}" aria-label="Cepte kaç tekrar kaldı"><b>${rirGoster(t?.rir ?? (k?.rir !== undefined ? String(k.rir) : ''))}</b><span>cepte</span></button>
+      <button class="tik" data-kaydet="${slot.id}" data-sira="${sira}" data-hareket="${hId}" aria-label="${k ? 'Kayıtlı set: değiştirmeden dokunursan silinir' : 'Seti kaydet'}" aria-pressed="${k ? 'true' : 'false'}">${IKON.tik}</button></div>${durum.rirAcik === anahtar ? rirSecici(anahtar, t?.rir ?? (k?.rir !== undefined ? String(k.rir) : '')) : ''}`;
   }).join('');
 
   return `<section class="giris-icerik ${bitti ? 'bitti' : ''}">
@@ -1108,9 +1117,20 @@ document.addEventListener('submit', e => {
 
 document.addEventListener('click', e => {
   const hedef = e.target as HTMLElement;
-  const b = hedef.closest('[data-kisi-ac],[data-kisi-sec],[data-giris],[data-giris-kapat],[data-gunbitir],[data-takvim-gun],[data-ay],[data-ayar],[data-plan-gun],[data-plan-yogunluk],[data-plan-kaydet],[data-plan-sifirla],[data-ipucu],[data-acilis],[data-sekme],[data-gun],[data-detay],[data-kapat],[data-sec],[data-kaydet],[data-sil],[data-eylem],[data-bkaydet],[data-bsil],[data-ac],[data-gerial]') as HTMLElement | null;
+  const b = hedef.closest('[data-rir-ac],[data-rir-sec],[data-kisi-ac],[data-kisi-sec],[data-giris],[data-giris-kapat],[data-gunbitir],[data-takvim-gun],[data-ay],[data-ayar],[data-plan-gun],[data-plan-yogunluk],[data-plan-kaydet],[data-plan-sifirla],[data-ipucu],[data-acilis],[data-sekme],[data-gun],[data-detay],[data-kapat],[data-sec],[data-kaydet],[data-sil],[data-eylem],[data-bkaydet],[data-bsil],[data-ac],[data-gerial]') as HTMLElement | null;
   if (!b) return;
   const d = b.dataset;
+
+  if (d.rirAc) { durum.rirAcik = durum.rirAcik === d.rirAc ? null : d.rirAc; ciz(); return; }
+  if (d.rirSec) {
+    const t = (durum.taslak[d.rirSec] ??= { kg: '', tekrar: '' });
+    const kgEl = document.getElementById(`kg_${d.rirSec}`) as HTMLInputElement | null;
+    const tkEl = document.getElementById(`tk_${d.rirSec}`) as HTMLInputElement | null;
+    if (kgEl) t.kg = kgEl.value;
+    if (tkEl) t.tekrar = tkEl.value;
+    t.rir = d.deger ?? '';
+    durum.rirAcik = null; ciz(); return;
+  }
 
   if (d.kisiAc) {
     sekmeyeGec('kisi');
@@ -1204,8 +1224,8 @@ document.addEventListener('click', e => {
       if (!(kg >= 0) || Number.isNaN(kg)) { bildir('Kilo gir.'); return; }
       if (!(tekrar > 0)) { bildir('Kaç tekrar yaptığını gir.'); return; }
       if (mevcut && mevcut.kg === kg && mevcut.tekrar === Math.round(tekrar) && mevcut.hareketId === d.hareket) { delete durum.taslak[anahtar]; setSil(slot.id, sira); return; }
-      const rirEl = document.getElementById(`rir_${anahtar}`) as HTMLSelectElement | null;
-      setKaydet(slot, d.hareket!, sira, { kg, tekrar: Math.round(tekrar), ...(rirEl && rirEl.value !== '' ? { rir: Number(rirEl.value) } : {}) });
+      const rirDeger = durum.taslak[anahtar]?.rir ?? (mevcut?.rir !== undefined ? String(mevcut.rir) : '');
+      setKaydet(slot, d.hareket!, sira, { kg, tekrar: Math.round(tekrar), ...(rirDeger !== '' ? { rir: Number(rirDeger) } : {}) });
     }
     delete durum.taslak[anahtar];
     return;

@@ -366,23 +366,25 @@ p { margin: 0; }
   font-size: 1rem;
   font-weight: 600;
 }
-.alan select {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  background: transparent;
+.rir-alan {
+  flex: 0 0 62px;
+  justify-content: flex-end;
   color: inherit;
-  padding: 6px 0;
-  text-align: right;
-  text-align-last: right;
   font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  appearance: none;
-  -webkit-appearance: none;
+  cursor: pointer;
 }
-.alan select:focus { outline: none; }
-.rir-alan { flex: 0 0 64px; }
+.rir-alan b { font-size: 1rem; font-weight: 600; }
+.rir-alan.acik { border-bottom-color: var(--vurgu); }
+.rir-secim {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin: 2px 0 6px 25px;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  background: var(--oyuk);
+}
 .alan input::placeholder { color: var(--soluk); opacity: .65; font-weight: 400; }
 .alan input:focus { outline: none; }
 .alan:focus-within { border-bottom-color: var(--vurgu); }
