@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.spor.takip",
+  "appName": "Spor Takip",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}
