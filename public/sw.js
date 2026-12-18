@@ -1,7 +1,7 @@
 // Çevrimdışı çalışma + güncelleme. SURUM derleme sırasında değişir; değişince eski önbellek silinir.
 const SURUM = '__SURUM__';
 const KABUK = `kabuk-${SURUM}`;
-const MEDYA = 'medya-v1'; // görsel/video: sürümden bağımsız, ilk görüşte önbelleğe alınır
+const MEDYA = 'medya-v1'; // görsel/video/yazı tipi: sürümden bağımsız, ilk görüşte önbelleğe alınır
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(KABUK).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'ikon/ikon-192.png', 'aydinlatma.html'])).then(() => self.skipWaiting()));
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
   // video aralık isteği (Range) önbellekten doğru dönmez: doğrudan ağa bırak, yoksa tamamını sun
   if (r.headers.has('range')) { e.respondWith(caches.match(r.url).then(m => m || fetch(r))); return; }
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(y => {
-    if (y.ok && /\/g\//.test(r.url)) { const k = y.clone(); caches.open(MEDYA).then(c => c.put(r, k)); }
+    if (y.ok && /\/(g|yazi)\//.test(r.url)) { const k = y.clone(); caches.open(MEDYA).then(c => c.put(r, k)); }
     return y;
   })));
 });

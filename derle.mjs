@@ -1,5 +1,5 @@
 // Derleme: src/ui/main.ts -> tek satır IIFE -> sablon.html içine gömülür -> dist/index.html (mobil PWA uyumlu HTML5)
-// Görseller, videolar, aydınlatma metni ve manifest.webmanifest dist/ altına kopyalanır.
+// Görseller, videolar, yazı tipleri, aydınlatma metni ve manifest.webmanifest dist/ altına kopyalanır.
 import { build } from 'esbuild';
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -38,6 +38,7 @@ mkdirSync('dist', { recursive: true });
 writeFileSync('dist/index.html', gecerliHtml);
 cpSync('public/g', 'dist/g', { recursive: true });
 cpSync('public/ikon', 'dist/ikon', { recursive: true });
+cpSync('public/yazi', 'dist/yazi', { recursive: true });
 const surum = createHash('sha256').update(gecerliHtml).digest('hex').slice(0, 12);
 writeFileSync('dist/sw.js', readFileSync('public/sw.js', 'utf8').replace('__SURUM__', surum));
 cpSync('public/aydinlatma.html', 'dist/aydinlatma.html');
