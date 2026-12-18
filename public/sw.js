@@ -4,7 +4,7 @@ const KABUK = `kabuk-${SURUM}`;
 const MEDYA = 'medya-v1'; // görsel/video: sürümden bağımsız, ilk görüşte önbelleğe alınır
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(KABUK).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'ikon/ikon-192.png'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(KABUK).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'ikon/ikon-192.png', 'aydinlatma.html'])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

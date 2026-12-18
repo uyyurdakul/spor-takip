@@ -422,6 +422,7 @@ function girisEkrani() {
         <input id="kisiAdGiris" class="kisi-giris" type="text" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Kullanıcı adı (ör. ayse)" aria-label="Kullanıcı adı">
         <button type="submit" class="kisi-basla">Ana menüye geç ${IKON.ileri}</button>
       </form>
+      <a class="kisi-yasal" href="aydinlatma.html">Aydınlatma metni</a>
     </div>
   </section>`;
 }
@@ -1106,6 +1107,9 @@ function ayarlar() {
       ${satir('yedek', 'Yedek', yedekOzet(), `
         <div class="satir"><button class="btn-ana" data-eylem="yedekAl">Yedek dosyası indir</button><label class="btn-ikincil dosya-sec">Yedekten yükle<input type="file" id="yedekDosya" accept="application/json,.json" hidden></label>${ipucuBtn('ayar_yedek', 'Yedek')}</div>
         ${ipucuKutu('ayar_yedek', ['Veri yalnız bu cihazın tarayıcısında durur. Tarayıcı verisini ya da uygulamayı silersen kayıtlar gider. Yedek dosyasını Dosyalar, Drive ya da bilgisayara kaydet.'])}`)}
+      <section class="ayar-satir">
+        <a class="ayar-baslik" href="aydinlatma.html"><span>Aydınlatma metni</span><span class="ayar-baslik-sag">${IKON.ok}</span></a>
+      </section>
     </div>`;
 }
 

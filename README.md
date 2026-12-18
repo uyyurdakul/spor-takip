@@ -18,6 +18,10 @@ Veri cihazdaki tarayıcı deposunda tutulur. **Tarayıcı verisini temizlersen y
 - Yeni cihazda ya da silme sonrasında aynı yerden "Yedekten yükle" ile geri getir.
 - Android APK'da veri uygulamanın kendi alanında durur; "tarayıcı geçmişini temizle" ona dokunmaz, yalnız uygulamayı silmek ya da uygulama verisini temizlemek siler.
 
+## Gizlilik
+
+Hangi verinin nerede işlendiği [aydınlatma metninde](public/aydinlatma.html) yazar. Uygulamada da Giriş ekranından ve Ayarlar'dan açılır.
+
 ## Güncelleme
 
 - **Web / iOS / Windows:** Uygulama her açılışta yeni sürümü kendiliğinden alır. Bir şey yapman gerekmez.
