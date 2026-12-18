@@ -22,7 +22,7 @@ Veri cihazdaki tarayıcı deposunda tutulur. **Tarayıcı verisini temizlersen y
 
 Hangi verinin nerede işlendiği [aydınlatma metninde](public/aydinlatma.html) yazar. Uygulamada da Giriş ekranından ve Ayarlar'dan açılır.
 
-Uygulama çalışırken internete bağlanmaz. Yazı tipleri (IBM Plex Sans, IBM Plex Mono, Space Grotesk) `public/yazi` içinde uygulamayla gelir; lisansları SIL Open Font License 1.1, metinleri aynı klasörde. Tek istisna "Eski siteden aktar" düğmesidir: basıldığında eski siteden veri çeker.
+Uygulama çalışırken internete bağlanmaz. Yazı tipleri (IBM Plex Sans, IBM Plex Mono, Space Grotesk) `public/yazi` içinde uygulamayla gelir; lisansları SIL Open Font License 1.1, metinleri aynı klasörde.
 
 ## Güncelleme
 
